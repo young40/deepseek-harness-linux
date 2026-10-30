@@ -108,7 +108,7 @@ export function createElectronBuilderConfig(
   if (windowsSigner !== undefined) {
     installWindowsNsisBootstrapSigner({ sign: windowsSigner })
   }
-  const update = unsigned ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
+  const update = unsigned || packagesLinux ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
   if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
   // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
   // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
@@ -131,6 +131,7 @@ export function createElectronBuilderConfig(
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
     artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
     directories: { output: output.directory },
+    ...(packagesLinux ? { publish: [{ provider: 'github', owner: 'butterpurse-dot', repo: 'deepseek-harness-linux', releaseType: 'draft' }] } : {}),
     asar: true,
     electronDist: buildPaths.electron,
     electronFuses: { runAsNode: true },
@@ -271,7 +272,9 @@ export function createElectronBuilderConfig(
       executableArgs: [],
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
       category: 'Development',
-      target: ['AppImage'],
+      maintainer: 'Infinite Foundation <butterpurse@gmail.com>',
+      synopsis: 'DeepSeek Harness desktop client',
+      target: ['AppImage', 'deb', 'tar.gz'],
     },
     nsis: {
       uninstallDisplayName: '${productName}',
