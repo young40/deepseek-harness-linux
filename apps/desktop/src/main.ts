@@ -292,6 +292,9 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
       // both activates the window and performs the clicked action.
       acceptFirstMouse: true,
     } : {}),
+    ...(process.platform === 'linux' ? {
+      icon: join(app.getAppPath(), 'resources', 'icon.png'),
+    } : {}),
     webPreferences: {
       preload,
       nodeIntegration: false,
