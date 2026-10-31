@@ -37,6 +37,8 @@ describe('desktop build paths', () => {
     expect(arm64.artifacts).toContain(join('targets', 'mac-arm64', 'artifacts'))
     expect(x64.dsh).toContain(join('targets', 'mac-x64', 'dsh'))
     expect(windows.runtime).toContain(join('targets', 'win-x64', 'runtime'))
+    expect(linuxX64.artifacts).toContain(join('targets', 'linux-x64', 'artifacts'))
+    expect(linuxArm64.runtime).toContain(join('targets', 'linux-arm64', 'runtime'))
   })
 
   it('shares download and package caches outside target output directories', () => {
