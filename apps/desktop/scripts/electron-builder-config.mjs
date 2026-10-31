@@ -273,7 +273,7 @@ export function createElectronBuilderConfig(
       category: 'Development',
       maintainer: 'Infinite Foundation <butterpurse@gmail.com>',
       synopsis: 'DeepSeek Harness desktop client',
-      target: ['AppImage', 'deb', 'tar.gz'],
+      target: ['AppImage', 'deb', 'tar.gz', 'rpm'],
     },
     nsis: {
       uninstallDisplayName: '${productName}',
