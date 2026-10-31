@@ -15,6 +15,8 @@ describe('desktop build paths', () => {
     const arm64 = desktopTargetBuildPaths('mac-arm64')
     const x64 = desktopTargetBuildPaths('mac-x64')
     const windows = desktopTargetBuildPaths('win-x64')
+    const linuxX64 = desktopTargetBuildPaths('linux-x64')
+    const linuxArm64 = desktopTargetBuildPaths('linux-arm64')
     const mutableKeys = [
       'root',
       'artifacts',
@@ -31,11 +33,13 @@ describe('desktop build paths', () => {
     ] as const
 
     for (const key of mutableKeys) {
-      expect(new Set([arm64[key], x64[key], windows[key]]).size).toBe(3)
+      expect(new Set([arm64[key], x64[key], windows[key], linuxX64[key], linuxArm64[key]]).size).toBe(5)
     }
     expect(arm64.artifacts).toContain(join('targets', 'mac-arm64', 'artifacts'))
     expect(x64.dsh).toContain(join('targets', 'mac-x64', 'dsh'))
     expect(windows.runtime).toContain(join('targets', 'win-x64', 'runtime'))
+    expect(linuxX64.artifacts).toContain(join('targets', 'linux-x64', 'artifacts'))
+    expect(linuxArm64.runtime).toContain(join('targets', 'linux-arm64', 'runtime'))
   })
 
   it('shares download and package caches outside target output directories', () => {
