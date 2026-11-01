@@ -449,3 +449,9 @@ it('does not diagnose a filesystem cause from error wording alone', async () => 
   f.downloadUpdate.mockRejectedValueOnce(new Error('ENOSPC or EACCES in a remote response'))
   expect((await f.coordinator.download('1.1.0-rc.2')).downloadFailure).toBeUndefined()
 })
+
+it('lets a prerelease latest installation update to a newer prerelease', async () => {
+  const latest = fixture('latest', '1.1.0-alpha.1')
+  expect((await latest.coordinator.check()).phase).toBe('available')
+  expect(latest.coordinator.state).toMatchObject({ phase: 'available', version: '1.1.0-rc.2' })
+})
