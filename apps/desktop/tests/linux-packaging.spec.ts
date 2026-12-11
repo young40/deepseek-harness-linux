@@ -48,10 +48,10 @@ describe('Linux desktop packaging', () => {
     expect(environment.CSC_LINK).toBeUndefined()
   })
 
-  it('uses the WASM Office engine on Linux', () => {
+  it('uses the native glibc Office engine on Linux', () => {
     expect(selectOfficeEngine({
-      optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64': '1.0.0' },
-    }, { platform: 'linux', arch: 'x64' })).toBe('wasm')
+      optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '1.0.0' },
+    }, { platform: 'linux', arch: 'x64' })).toBe('linux-x64-glibc')
     expect(selectOfficeEngine({
       optionalDependencies: { '@deepseek-ai/libreoffice-kit-darwin-arm64': '1.0.0' },
     }, { platform: 'darwin', arch: 'arm64' })).toBe('darwin-arm64')
