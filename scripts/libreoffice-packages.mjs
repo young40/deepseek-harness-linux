@@ -13,11 +13,12 @@ import { isAbsolute, join, relative, sep } from 'node:path'
  * @throws {Error} When the kit manifest does not declare a native engine for the target.
  */
 export function selectOfficeEngine(manifest, target) {
-  // The native Linux engine is not published with every optional dependency installed;
-  // the WASM engine is the supported Linux fallback and keeps document conversion working.
-  if (target.platform === 'linux') return 'wasm'
-  const native = `${target.platform}-${target.arch}`
-  return Object.hasOwn(manifest.optionalDependencies ?? {}, `@deepseek-ai/libreoffice-kit-${native}`) ? native : 'wasm'
+  const native = target.platform === 'linux' ? `linux-${target.arch}-glibc` : `${target.platform}-${target.arch}`
+  const name = `@deepseek-ai/libreoffice-kit-${native}`
+  if (!Object.hasOwn(manifest.optionalDependencies ?? {}, name)) {
+    throw new Error(`Office engine ${name} is not declared for ${target.platform}/${target.arch}.`)
+  }
+  return native
 }
 
 /**
