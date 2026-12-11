@@ -295,7 +295,7 @@ export function createElectronBuilderConfig(
     detectUpdateChannel: false,
     publish: update === undefined
       ? (packagesLinux
-        ? [{ provider: 'github', owner: 'butterpurse-dot', repo: 'deepseek-harness-linux', releaseType: 'draft' }]
+        ? [{ provider: 'github', owner: 'young40', repo: 'deepseek-harness-linux', releaseType: 'draft' }]
         : null)
       : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],
   }
