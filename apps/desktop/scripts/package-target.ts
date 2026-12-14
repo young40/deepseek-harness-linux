@@ -83,6 +83,13 @@ const TARGETS: Record<DesktopBuildTarget, DesktopPackageTarget> = {
     builderPlatform: '--win',
     builderArch: '--x64',
   },
+  'linux-x64': {
+    name: 'linux-x64',
+    platform: 'linux',
+    arch: 'x64',
+    builderPlatform: '--linux',
+    builderArch: '--x64',
+  },
   'linux-arm64': {
     name: 'linux-arm64',
     platform: 'linux',
