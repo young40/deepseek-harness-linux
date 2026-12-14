@@ -4,7 +4,7 @@ import {
   parseDesktopPackageInvocation,
   resolveDesktopPackageTarget,
 } from '../scripts/package-target.ts'
-import { localUnsignedPackageEnvironment } from '../scripts/desktop-package-environment.mjs'
+import { localLinuxPackageEnvironment } from '../scripts/desktop-package-environment.mjs'
 import { selectOfficeEngine } from '../../../scripts/libreoffice-packages.mjs'
 
 describe('Linux desktop packaging', () => {
@@ -37,7 +37,7 @@ describe('Linux desktop packaging', () => {
   })
 
   it('builds an isolated unsigned Linux environment', () => {
-    const environment = localUnsignedPackageEnvironment({
+    const environment = localLinuxPackageEnvironment({
       PATH: '/usr/bin', DSH_DESKTOP_APP_ID: 'com.example.other',
       DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com', CSC_LINK: '/tmp/cert.p12',
     })
