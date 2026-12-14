@@ -87,7 +87,7 @@ jobs:
 
       - name: Checksums
         working-directory: apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts
-        run: sha256sum *.AppImage *.deb *.tar.gz *.rpm > SHA256SUMS.txt
+        run: sha256sum *.AppImage *.deb *.tar.gz > SHA256SUMS.txt
 
       - name: Attach checksums and publish release
         env:
@@ -115,4 +115,4 @@ jobs:
           fi
           version="$(node -p "require('./apps/desktop/package.json').version")"
           python3 scripts/post_to_x.py \
-            "DeepSeek Harness for Linux v$version is out: AppImage, deb, rpm, and tar.gz for x64/arm64, with checksums and AppImage auto-update. https://github.com/$GITHUB_REPOSITORY/releases/tag/v$version"
+            "DeepSeek Harness for Linux v$version is out: AppImage, deb, and tar.gz for x64, with checksums and AppImage auto-update. https://github.com/$GITHUB_REPOSITORY/releases/tag/v$version"
