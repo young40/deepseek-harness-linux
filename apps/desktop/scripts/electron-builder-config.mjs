@@ -271,9 +271,9 @@ export function createElectronBuilderConfig(
       executableArgs: [],
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
       category: 'Development',
-      maintainer: 'Infinite Foundation <butterpurse@gmail.com>',
+      maintainer: 'Infinite Foundation <248566377+butterpurse-dot@users.noreply.github.com>',
       synopsis: 'DeepSeek Harness desktop client',
-      target: ['AppImage', 'deb', 'tar.gz', 'rpm'],
+      target: ['AppImage', 'deb', 'tar.gz'],
     },
     nsis: {
       uninstallDisplayName: '${productName}',
