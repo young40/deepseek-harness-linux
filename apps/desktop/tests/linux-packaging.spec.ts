@@ -12,8 +12,8 @@ describe('Linux desktop packaging', () => {
     expect(resolveDesktopPackageTarget('linux-x64', 'linux', 'x64')).toMatchObject({
       name: 'linux-x64', platform: 'linux', arch: 'x64', builderPlatform: '--linux', builderArch: '--x64',
     })
-    expect(() => resolveDesktopPackageTarget('linux-x64', 'darwin', 'x64')).toThrow(/Linux build host/u)
-    expect(() => resolveDesktopPackageTarget('linux-x64', 'linux', 'arm64')).toThrow(/requires an x64 Linux build host/u)
+    expect(() => resolveDesktopPackageTarget('linux-x64', 'darwin', 'x64')).toThrow(/Linux x64 build host/u)
+    expect(() => resolveDesktopPackageTarget('linux-x64', 'linux', 'arm64')).toThrow(/Linux x64 build host/u)
   })
 
   it('parses unsigned and publishing Linux invocations', () => {
