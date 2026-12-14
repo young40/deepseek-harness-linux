@@ -108,7 +108,7 @@ export function createElectronBuilderConfig(
   if (windowsSigner !== undefined) {
     installWindowsNsisBootstrapSigner({ sign: windowsSigner })
   }
-  const update = unsigned || packagesLinux ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
+  const update = unsigned || resolvedPlatform === 'linux' ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
   if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
   // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
   // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
@@ -289,7 +289,7 @@ export function createElectronBuilderConfig(
     },
     detectUpdateChannel: false,
     publish: update === undefined
-      ? (packagesLinux
+      ? (resolvedPlatform === 'linux'
         ? [{ provider: 'github', owner: 'young40', repo: 'deepseek-harness-linux', releaseType: 'draft' }]
         : null)
       : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],
