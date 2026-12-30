@@ -507,7 +507,9 @@ export async function packageTarget(
     })
   }
   // Desktop consumes target-specific helpers, not the build host's source helper.
-  await execute(invocation.unsigned ? ['run', 'build', '--profile', 'local'] : ['run', 'build:official'],
+  await execute(target.platform === 'linux' || !invocation.unsigned
+    ? ['run', 'build:official']
+    : ['run', 'build', '--profile', 'local'],
     { ...buildEnv, DSH_SKIP_CUA_HELPER_BUILD: '1' }, REPOSITORY_ROOT)
   if (target.platform === 'darwin' || target.platform === 'win32') await execute(['run', 'build:native', '--arch', target.arch], buildEnv)
   let preparationFailure: { error: unknown } | undefined
